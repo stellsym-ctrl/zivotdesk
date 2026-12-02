@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142942"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"><title>ZÏVOT Desk</title><style>:root {
+  color-scheme: light;
+  --ink: #182e47;
+  --muted: #516379;
+  --line: #d8e0e4;
+  --blue: #2458b9;
+  --paper: #f7f7f3;
+  --green: #165e54;
+  --amber: #835209;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 Arimo,
+    Arial,
+    sans-serif;
+}
+.wrap {
+  width: min(1152px, calc(100% - 64px));
+  margin: auto;
+}
+header {
+  background: #152c46;
+  color: white;
+}
+.bar,
+.row,
+.tabs,
+.actions {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.row {
+  justify-content: space-between;
+  gap: 18px;
+}
+.bar {
+  min-height: 74px;
+}
+.brand {
+  font:
+    bold 32px/1 Georgia,
+    serif;
+  letter-spacing: -2px;
+}
+.brand span {
+  color: #ebcf9c;
+  font-weight: 400;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #d6dfee;
+}
+.switch select {
+  background: #253d58;
+  color: white;
+  border-color: #506078;
+  width: auto;
+}
+nav {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.tabs {
+  gap: 25px;
+  overflow-x: auto;
+}
+.tabs button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 2px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.tabs button.active {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+main {
+  padding: 36px 0 56px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(31px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  margin: 4px 0 10px;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  margin-bottom: 12px;
+}
+h3 {
+  font-size: 17px;
+  margin: 18px 0 8px;
+}
+p {
+  margin: 7px 0;
+}
+.meta,
+small,
+.intro {
+  color: var(--muted);
+}
+small,
+.meta {
+  font-size: 13px;
+}
+.intro {
+  max-width: 65ch;
+}
+.head {
+  margin-bottom: 25px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(275px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+}
+.card + .card {
+  margin-top: 16px;
+}
+.pale {
+  background: #eef4fa;
+}
+.tag {
+  display: inline-block;
+  background: #e4f1eb;
+  color: #165646;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 4px 9px;
+}
+.warn {
+  background: #fff0cc;
+  color: #73501b;
+}
+.hint {
+  padding: 10px 14px;
+  border-left: 3px solid #d59a37;
+  background: #fff7e5;
+  color: #6a4608;
+  margin: 12px 0;
+}
+.hint p {
+  margin: 2px;
+}
+label.field {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 12px 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pair .field {
+  min-width: 0;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+input,
+select,
+textarea {
+  border: 1px solid #aebbc6;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  padding: 9px 11px;
+  min-height: 44px;
+  width: 100%;
+}
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 8px 14px;
+  font-weight: 650;
+}
+button.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+button:hover {
+  filter: brightness(0.96);
+}
+:focus-visible {
+  outline: 3px solid #b17d1b;
+  outline-offset: 2px;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.items {
+  padding: 0;
+  list-style: none;
+  margin: 8px 0;
+}
+.items li,
+.record {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.items small,
+.record small {
+  display: block;
+}
+.record {
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+  border-width: 1px 0 0;
+  font-weight: 600;
+}
+.record small {
+  font-weight: 400;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 15px 0;
+}
+.day {
+  min-width: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.track {
+  height: 65px;
+  position: relative;
+  background: #edf0f5;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 5px 0;
+}
+.fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #648ac7;
+}
+.over {
+  background: #ad6244;
+}
+.day b {
+  font-size: 12px;
+  color: var(--ink);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  background: #eef2f7;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  padding: 12px 0;
+}
+.facts b {
+  text-align: right;
+}
+details {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  padding: 9px 0;
+  font-weight: 650;
+}
+.result {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 14px 0;
+}
+.local {
+  margin-top: 22px;
+}
+.limits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.limits .field {
+  margin: 3px 0;
+}
+#message:not(:empty) {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  color: white;
+  background: #172d47;
+  border-radius: 8px;
+  max-width: 90%;
+  box-shadow: 0 4px 16px #182e4725;
+  z-index: 5;
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .bar {
+    min-height: 60px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  .tabs {
+    gap: 14px;
+  }
+  .tabs button {
+    font-size: 14px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .switch {
+    font-size: 0;
+  }
+  .switch select {
+    font-size: 14px;
+  }
+  main {
+    padding-top: 21px;
+  }
+  .pair {
+    gap: 8px;
+  }
+  .row {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .limits {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media print {
+  header,
+  nav,
+  button,
+  form,
+  .switch,
+  #message {
+    display: none !important;
+  }
+  .layout {
+    display: block;
+  }
+  .card {
+    break-inside: avoid;
+  }
+  .wrap {
+    width: 100%;
+  }
+}
+:root{--paper:#f5f4f0;--blue:#2f5fd0;--line:#e4e0d7;--ink:#133451}
+body{font-size:15px}.rail{position:fixed;inset:0 auto 0 0;width:16%;padding:20px 12px;background:#faf9f5;border-right:1px solid var(--line);overflow:auto}.rail header,.rail nav{background:transparent;color:var(--ink);border:0}.rail .wrap{width:100%}.rail .bar,.rail .tabs{display:grid;justify-content:stretch;gap:5px}.rail .brand{font-size:26px;margin-bottom:12px}.brand span{font:bold 15px Arial;color:var(--ink);letter-spacing:0}.switch{font-size:0}.switch select{width:100%;color:var(--ink);background:white;border-color:var(--line);font-size:14px}.rail .tabs{margin-top:24px}.tabs button{text-align:left;border:0;border-radius:7px;padding:9px 12px}.tabs button.active,.record.selected{background:#e6eefb;color:#153b68}.rail h3{font-size:12px;color:var(--muted);margin-top:25px}.rail p{font-size:13px}main.wrap{margin-left:16%;width:84%;padding:28px}.deskgrid{display:grid;grid-template-columns:25% minmax(0,1fr);min-height:calc(100vh - 40px)}body[data-tab=check] main{padding:0}.inbox{background:white;border-right:1px solid var(--line);padding:20px 12px}.inbox h2,.card h3{margin:0 0 10px}.inbox .record{padding:12px;border:0;border-radius:6px}.toolbar{background:white;border-bottom:1px solid var(--line);padding:8px 18px;display:flex;align-items:center;justify-content:space-between}.workpane{padding:16px}.sender{display:flex;align-items:center;gap:12px;margin:4px 0 18px}.sender small{display:block}.avatar{background:#afe2ee;border-radius:50%;padding:10px}.card{padding:19px;border-radius:11px}.tag{color:#234eae;background:#e6eefb}.tag.warn{background:#fff0ce;color:#75500d}.evidence>div{display:grid;grid-template-columns:1fr 2fr 1fr .6fr;gap:10px;align-items:center;border-top:1px solid var(--line);padding:11px 0}.chip{justify-self:start}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.local{padding:0 16px}.result{font-size:26px}
+@media(max-width:760px){.rail{position:static;width:auto;padding:0;background:white}.rail .bar{display:flex;justify-content:space-between;padding:8px 16px}.rail .brand{margin:0}.rail nav{position:fixed;z-index:3;inset:auto 0 0;background:white;border-top:1px solid var(--line)}.rail .tabs{display:flex;justify-content:space-around;margin:0;gap:0}.tabs button{font-size:12px;padding:8px 5px;text-align:center}.rail #sources,.inbox{display:none}.deskgrid{display:block;min-height:0}.toolbar{padding:7px 14px}.workpane{padding:12px}.card{padding:16px}main.wrap{margin:0;width:100%;padding:18px 12px}body{padding-bottom:70px}.evidence>div{grid-template-columns:.8fr 1.5fr 1fr}.evidence>div small:last-child{display:none}.incheck .detail .card:has(#reply) .actions{position:fixed;bottom:48px;right:0;left:0;background:white;border-top:1px solid var(--line);padding:6px 14px;justify-content:flex-end;z-index:2}.incheck{padding-bottom:130px}.incheck #message:not(:empty){bottom:110px}}
+#message{pointer-events:none}
+</style></head>
+<body><div class="rail"><header><div class="wrap bar"><div class="brand">ZÏVOT <span>Desk</span></div><label class="switch">Workspace <select id="space"><option value="demo">Rachel’s demo</option><option value="own">My workspace</option></select></label></div></header>
+<nav aria-label="Main"><div class="wrap tabs" id="tabs"></div></nav><div id="sources"></div></div><main class="wrap" id="main"></main><div id="message" role="status" aria-live="polite"></div><script>"use strict";
+const Desk = (function () {
+  const iso = (d) =>
+    [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, "0"),
+      String(d.getDate()).padStart(2, "0"),
+    ].join("-");
+  const date = (s) => new Date(s + "T12:00:00");
+  const next = (s, n) => {
+    const d = date(s);
+    d.setDate(d.getDate() + n);
+    return iso(d);
+  };
+  const fmt = (s) =>
+    date(s).toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
+  const stamp = () => new Date().toISOString();
+  const id = () => crypto.randomUUID();
+  function empty() {
+    return {
+      rules: [0, 0, 0, 0, 0, 0, 0],
+      businesses: [],
+      jobs: [],
+      records: [],
+    };
+  }
+  function example() {
+    const s = empty();
+    s.rules = [0, 6, 6, 6, 6, 6, 0];
+    s.businesses = ["Rachel’s Ceramics", "Design Studio"];
+    s.jobs = [
+      ["2026-12-10", "Pack two custom orders", 6, 0, "Etsy"],
+      ["2026-12-11", "Deliver the logo files", 4, 1, "Fiverr"],
+      ["2026-12-14", "Pack wholesale samples", 2, 0, "Shopify"],
+    ].map(([day, title, hours, b, source]) => ({
+      id: id(),
+      day,
+      title,
+      hours,
+      business: s.businesses[b],
+      source,
+      at: stamp(),
+    }));
+    return s;
+  }
+  function work(s) {
+    return s.jobs.concat(
+      s.records.flatMap((r) =>
+        (r.reserved || []).map((a) => ({
+          ...a,
+          title: r.q.title,
+          business: r.q.business,
+          source: "Accepted decision",
+          at: r.events.find((e) => e.type === "Accepted")?.at,
+        })),
+      ),
+    );
+  }
+  function capacity(s, day, entries) {
+    let limit = s.rules[date(day).getDay()];
+    let used = entries
+      .filter((j) => j.day === day)
+      .reduce((a, j) => a + Math.round(j.hours * 60), 0);
+    return { limit: Math.round(limit * 60), used };
+  }
+  function assess(s, q, today) {
+    const entries = work(s);
+    let target =
+      q.kind === "arrival" ? next(q.deadline, -q.transit) : q.deadline;
+    let remain = Math.round(q.hours * 60),
+      free = 0,
+      allocated = [],
+      over = [],
+      required = remain;
+    if (
+      !Number.isFinite(required) ||
+      required <= 0 ||
+      !(date(target).getTime() > 0)
+    )
+      throw Error("Enter a valid deadline and work estimate.");
+    for (let i = 0; i < 366; i++) {
+      let day = next(today, i),
+        c = capacity(s, day, entries),
+        avail = Math.max(c.limit - c.used, 0);
+      if (day <= target) free += avail;
+      if (c.used > c.limit && (day <= target || remain > 0)) over.push(day);
+      const take = Math.min(remain, avail);
+      if (take > 0) {
+        allocated.push({ day, hours: take / 60 });
+        remain -= take;
+      }
+      if (!remain && day >= target) break;
+    }
+    const ready = remain ? null : allocated.at(-1).day;
+    const blockers = [];
+    if (!q.covered)
+      blockers.push("Confirm the workload is current across your businesses.");
+    if (over.length)
+      blockers.push(
+        "Existing work already exceeds capacity on " + fmt(over[0]) + ".",
+      );
+    if (!ready)
+      blockers.push("There is too little available time in the next year.");
+    const offered = ready ? (ready > target ? ready : target) : null;
+    return {
+      target,
+      ready,
+      offered,
+      arrival:
+        offered && q.kind === "arrival" ? next(offered, q.transit) : null,
+      free,
+      required,
+      allocated,
+      blockers,
+      today,
+      evidence: entries
+        .filter((e) => e.day >= today && e.day <= (offered || target))
+        .map((e) => ({ ...e })),
+      limits: [...s.rules],
+    };
+  }
+  function openRecord(s, q, day) {
+    const result = assess(s, q, day);
+    const r = {
+      id: id(),
+      q: { ...q },
+      result,
+      events: [{ type: "Checked", at: stamp() }],
+      status: "Open",
+    };
+    s.records.unshift(r);
+    return r;
+  }
+  function decide(s, r, action, day, note) {
+    if (r.status !== "Open")
+      throw Error("This request already has a decision.");
+    if (action === "Accepted") {
+      const a = assess(s, r.q, day);
+      if (a.blockers.length || JSON.stringify(a) !== JSON.stringify(r.result))
+        throw Error(
+          "Capacity or inputs changed. Run a fresh check before accepting.",
+        );
+      r.reserved = a.allocated.map((x) => ({ ...x }));
+    }
+    r.status = action;
+    r.events.push({ type: action, note, at: stamp() });
+  }
+  return {
+    iso,
+    date,
+    next,
+    fmt,
+    stamp,
+    id,
+    empty,
+    example,
+    work,
+    capacity,
+    assess,
+    openRecord,
+    decide,
+  };
+})();
+</script><script>"use strict";
+function parseCSV(text) {
+  const rows = [];
+  let row = [],
+    cell = "",
+    quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else quoted = !quoted;
+    } else if (!quoted && c === ",") {
+      row.push(cell.trim());
+      cell = "";
+    } else if (!quoted && (c === "\r" || c === "\n")) {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell.trim());
+      if (row.some(Boolean)) rows.push(row);
+      cell = "";
+      row = [];
+    } else cell += c;
+  }
+  if (quoted) throw Error("A quoted field in the CSV is incomplete.");
+  row.push(cell.trim());
+  if (row.some(Boolean)) rows.push(row);
+  if (rows.length < 2)
+    throw Error("Include a header and at least one commitment.");
+  const headers = rows.shift();
+  if (new Set(headers).size !== headers.length || headers.includes(""))
+    throw Error("Each column needs a unique header.");
+  if (rows.some((r) => r.length !== headers.length))
+    throw Error(
+      "A row has a different number of columns. Quote text containing commas.",
+    );
+  return { headers, rows };
+}
+function mapCSV(table, indexes, business, source) {
+  if (new Set(indexes).size !== 4)
+    throw Error("Choose four different columns.");
+  const seen = new Set();
+  return table.rows.map((row, i) => {
+    const [ref, title, day, value] = indexes.map((n) => row[n]);
+    const hours = Number(value);
+    if (
+      !ref ||
+      !title ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+      Desk.iso(Desk.date(day)) !== day ||
+      !Number.isFinite(hours) ||
+      hours <= 0 ||
+      hours > 24 ||
+      !Number.isInteger(hours * 60)
+    )
+      throw Error(
+        `Check row ${i + 2}: enter an ID, title, YYYY-MM-DD work date and 1 minute to 24 hours.`,
+      );
+    if (seen.has(ref)) throw Error(`Duplicate source ID on row ${i + 2}.`);
+    seen.add(ref);
+    return { ref, title, day, hours, business, source, at: Desk.stamp() };
+  });
+}
+</script><script>"use strict";
+(function app() {
+  const {
+    iso,
+    fmt,
+    next,
+    date,
+    id,
+    stamp,
+    empty,
+    example,
+    work,
+    capacity,
+    openRecord,
+    decide,
+  } = Desk;
+  const $ = (q) => document.querySelector(q),
+    h = (s) =>
+      String(s ?? "").replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c],
+      );
+  const labels = {
+    check: "Check a request",
+    week: "This week",
+    bank: "Decision bank",
+    settings: "Workspace",
+  };
+  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  let space = "demo",
+    tab = "check",
+    current = "",
+    s,
+    raw = null,
+    weekOffset = 0,
+    timer,
+    importTable = null,
+    revising = "";
+  const key = () => `zivotdesk.1.${space}`,
+    day = () => (space === "demo" ? "2026-12-10" : iso(new Date())),
+    hrs = (m) => `${+(m / 60).toFixed(2)} h`;
+  function load() {
+    raw = localStorage.getItem(key());
+    s = raw ? JSON.parse(raw) : space === "demo" ? example() : empty();
+    if (
+      !Array.isArray(s.records) ||
+      !Array.isArray(s.jobs) ||
+      s.rules.length !== 7
+    )
+      throw Error("Workspace data could not be read.");
+  }
+  function notify(msg) {
+    $("#message").textContent = msg;
+    clearTimeout(timer);
+    timer = setTimeout(() => ($("#message").textContent = ""), 5800);
+  }
+  function save() {
+    if (localStorage.getItem(key()) !== raw) {
+      load();
+      current = "";
+      render();
+      throw Error(
+        "This workspace changed in another window. Check the latest data and try again.",
+      );
+    }
+    const json = JSON.stringify(s);
+    try {
+      localStorage.setItem(key(), json);
+      raw = json;
+    } catch (e) {
+      load();
+      current = "";
+      render();
+      throw Error(
+        "The device could not save this change. Check available storage.",
+      );
+    }
+  }
+  function run(fn) {
+    try {
+      fn();
+    } catch (e) {
+      notify(e.message);
+    }
+  }
+  const btn = (a, label, primary = false) =>
+    `<button type="button" data-action="${h(a)}" class="${primary ? "primary" : ""}">${h(label)}</button>`;
+  const field = (label, ctrl) =>
+    `<label class="field">${h(label)}${ctrl}</label>`;
+  const input = (name, type, value = "", extra = "") =>
+    `<input required name="${name}" type="${type}" value="${h(value)}" ${extra}>`;
+  const selectB = () =>
+    `<select required name="business">${s.businesses.map((b) => `<option>${h(b)}</option>`).join("")}</select>`;
+  const head = (title, sub) =>
+    `<div class="head"><h1>${h(title)}</h1><p class="intro">${h(sub)}</p></div>`;
+  const list = (entries) =>
+    entries.length
+      ? `<ul class="items">${entries.map((e) => `<li><strong>${h(e.title)}</strong><small>${h(fmt(e.day))} · ${h(e.business)} · ${h(e.source)} · ${hrs(Math.round(e.hours * 60))}</small></li>`).join("")}</ul>`
+      : `<p class="meta">No commitments entered for these dates.</p>`;
+  function weekChart(start) {
+    const entries = work(s);
+    return `<div class="days">${Array.from({ length: 7 }, (_, i) => {
+      const d = next(start, i),
+        { used, limit } = capacity(s, d, entries);
+      return `<div class="day" title="${h(fmt(d))}: ${hrs(used)} booked of ${hrs(limit)}"><span>${names[date(d).getDay()]}</span><div class="track"><div class="fill ${used > limit ? "over" : ""}" style="height:${Math.min(100, (used / (limit || 1)) * 100)}%"></div></div><b>${+(used / 60).toFixed(1)} / ${+(limit / 60).toFixed(1)}</b></div>`;
+    }).join("")}</div>`;
+  }
+  function side() {
+    return `<aside><section class="card"><h2>Hours already promised</h2><small>Booked / available hours · ${h(fmt(day()))} onward</small>${weekChart(day())}<div class="chips">${s.businesses.map((b) => `<span class="chip">${h(b)}</span>`).join("")}</div></section><section class="card"><h2>Coming up</h2>${list(
+      work(s)
+        .filter((j) => j.day >= day())
+        .sort((a, b) => a.day.localeCompare(b.day))
+        .slice(0, 3),
+    )}${btn("week", "View commitments")}</section></aside>`;
+  }
+  function requestForm() {
+    if (!s.businesses.length || !s.rules.some((v) => v > 0))
+      return `<section class="card"><h2>Set up your working week</h2><p>Add your first business and the hours you can work before checking a request.</p>${btn("settings", "Set up workspace", true)}</section>`;
+    const demo = space === "demo",
+      deadline = next(day(), 1);
+    return `<section class="card"><h2>New request</h2><form id="request">${field("What did the customer ask for?", input("title", "text", demo ? "40 stoneware mugs for Harbour & Co." : "", "maxlength=180 placeholder='Order, project or prospect request'"))}${field("Business", selectB())}<div class="pair">${field("Requested date", input("deadline", "date", deadline, `min="${day()}" max="${next(day(), 330)}"`))}${field("What does the date mean?", `<select name="kind" id="kind"><option value="ship">Ship by</option><option value="arrival">Arrive by</option><option value="finish">Finish by</option></select>`)}</div><div id="transit" hidden>${field("Transit estimate in calendar days", input("transit", "number", "2", "min=0 max=60 step=1"))}</div>${field("Hours of your work needed", input("hours", "number", demo ? "8" : "", "min=0.25 max=2000 step=0.25 placeholder='Include prep and packing'"))}<label class="check"><input type="checkbox" name="covered">I checked the work already promised across my businesses.</label><button class="primary">Check capacity</button></form></section>`;
+  }
+  function result(r) {
+    const a = r.result,
+      q = r.q,
+      isOpen = r.status === "Open",
+      blocked = a.blockers.length > 0,
+      shift = a.ready > a.target;
+    const verb = q.kind === "finish" ? "Finish" : "Ship";
+    const answer = blocked
+      ? "One more check needed"
+      : `${verb} ${fmt(a.offered)}`;
+    const reply = blocked ? "I’m checking the remaining commitments before I confirm a date." : `Thanks for checking. We can ${verb.toLowerCase()} by ${fmt(a.offered)}. Would that work for you?`;
+    return `<div class="detail"><div class="sender"><b class="avatar">↗</b><div><strong>${h(q.title)}</strong><small>${h(q.business)} · Requested ${h(fmt(q.deadline))}</small></div></div>
+    ${blocked ? `<div class="hint">${a.blockers.map(x=>h(x)).join(" ")}</div>` : ""}
+    <section class="card"><span class="tag ${blocked ? "warn" : ""}">${blocked ? "△ Incomplete evidence" : shift ? "✓ Yes, with a date change" : "✓ Fits recorded capacity"}</span>
+    <h2 class="result">${h(answer)}</h2><p>The request needs <strong>${hrs(a.required)}</strong>. There are <strong>${hrs(a.free)}</strong> available through ${h(fmt(a.target))}.</p>
+    ${q.kind==="arrival" ? `<p>Estimated transit: ${q.transit} calendar days. ${a.arrival?"Arrival "+h(fmt(a.arrival)):""}</p>` : ""}
+    <details><summary>Where the work fits</summary>${a.allocated.map(i=>`<p>${h(fmt(i.day))} · ${hrs(Math.round(i.hours*60))}</p>`).join("") || "No capacity found."}</details></section>
+    <section class="card"><h3>What the request overlaps</h3><div class="evidence">${a.evidence.map(e=>`<div><small>${h(fmt(e.day))}</small><strong>${h(e.title)}</strong><span class="chip">${h(e.source)}</span><small>${hrs(Math.round(e.hours*60))}</small></div>`).join("") || "No commitments entered for these dates."}</div></section>
+    <section class="card"><h3>Reply draft</h3><textarea id="reply" aria-label="Reply draft" rows="2">${h(reply)}</textarea><div class="actions">${btn("copy","Copy reply")}</div></section>
+    <section class="card">${isOpen ? `<h3>Your decision</h3>${field("Decision note (optional)", `<input id="note" maxlength="400" placeholder="Anything that changed your call?">`)}<div class="actions">${!blocked ? btn("accept", "Accept and reserve hours", true) : ""}${btn("override", "Record my own decision")}${btn("decline", "Decline request")}${btn("recheck", "Revise request")}${btn("bank", "Leave open")}</div>` : `<p class="tag">${h(r.status)}</p>`}${["Accepted", "Owner decision"].includes(r.status) && !r.events.some((e) => e.type === "Outcome") ? `<form id="outcome">${field("What happened?", input("outcome", "text", "", "maxlength=450 placeholder='Shipped Tuesday; buyer confirmed receipt'"))}<button>Record outcome</button></form>` : ""}
+ <details ${isOpen ? "" : "open"}><summary>Decision history</summary><ul class="items">${r.events.map((e) => `<li>${h(e.type)}<small>${h(new Date(e.at).toLocaleString())}${e.note ? " · " + h(e.note) : ""}</small></li>`).join("")}</ul></details><div class="actions">${btn("new", "New request")}</div></section></div>`;
+  }
+  function bank(filter = "") {
+    let rows = s.records.filter((r) =>
+      `${r.q.title} ${r.q.business} ${r.status}`
+        .toLowerCase()
+        .includes(filter.toLowerCase()),
+    );
+    return rows.length
+      ? rows
+          .map(
+            (r) =>
+              `<button class="record" data-action="view:${r.id}">${h(r.q.title)}<small>${h(r.status)} · ${h(r.q.business)} · ${h(fmt(r.q.deadline))}</small></button>`,
+          )
+          .join("")
+      : `<p class="meta">${filter ? "No matching records." : "Your first capacity check will open a dated record here."}</p>`;
+  }
+  function week() {
+    const start = next(day(), weekOffset),
+      end = next(start, 6);
+    return `${head("This week", "Review the hours you’ve promised across your businesses.")}<div class="layout"><section class="card"><div class="row"><h2>${h(fmt(start))} – ${h(fmt(end))}</h2><div>${btn("prev", "Earlier")} ${btn("next", "Later")}</div></div><small>Booked / available hours</small>${weekChart(start)}${list(
+      work(s)
+        .filter((j) => j.day >= start && j.day <= end)
+        .sort((a, b) => a.day.localeCompare(b.day)),
+    )}</section><section class="card"><h2>Add a commitment</h2>${s.businesses.length ? `<form id="job">${field("Commitment", input("title", "text", "", "maxlength=180"))}${field("Business", selectB())}${field("Source", input("source", "text", "", "maxlength=70 placeholder='Calendar, email, order number…'"))}<div class="pair">${field("Work date", input("day", "date", day()))}${field("Hours booked", input("hours", "number", "", "min=0.25 max=24 step=0.25"))}</div><button class="primary">Add to week</button></form>` : btn("settings", "Add a business")}</section></div>`;
+  }
+  function importSection() {
+    if (!s.businesses.length) return "";
+    return `<section class="card" style="margin-top:16px"><h2>Import commitments</h2><p class="meta">Paste a CSV export from your order or project tracker. Each row needs a stable ID, title, work date (YYYY-MM-DD) and estimated hours. Import only work that is already promised.</p>${field("CSV with column headers", '<textarea id="csv" rows="4" placeholder="Order ID,Description,Work date,Hours"></textarea>')}${btn("import", "Preview columns")}<div id="map"></div></section>`;
+  }
+  function readTable() {
+    const table = parseCSV($("#csv").value);
+    importTable = table;
+    const names = ["ref", "title", "day", "hours"],
+      labels = ["Record ID", "Commitment title", "Work date", "Hours"];
+    if (table.headers.length < 4)
+      throw Error("Choose an export containing at least four columns.");
+    $("#map").innerHTML =
+      `<form id="mapping"><h3>Map ${table.rows.length} commitment(s)</h3><p class="meta">First row: ${h(table.rows[0].join(" · "))}</p>${field("Business", selectB())}${field("Source name", input("source", "text", "", "maxlength=70 placeholder='Airtable orders'"))}<div class="pair">${names.map((name, i) => field(labels[i], `<select name="${name}">${table.headers.map((hname, k) => `<option value="${k}" ${k === i ? "selected" : ""}>${h(hname)}</option>`).join("")}</select>`)).join("")}</div><p class="meta">Matching IDs update within this business and source. Other rows stay as entered.</p><button class="primary">Import commitments</button></form>`;
+  }
+  function settings() {
+    return `${head("Workspace", "Set the hours you can promise across all your businesses combined.")}<div class="layout"><section class="card"><h2>Working capacity</h2><form id="rules"><div class="limits">${[1, 2, 3, 4, 5, 6, 0].map((i) => field(names[i], input("d" + i, "number", s.rules[i], "min=0 max=24 step=0.25"))).join("")}</div><p class="meta">Hours per day, repeated weekly. Enter 0 for a day off.</p><button class="primary">Save weekly hours</button></form></section><section class="card"><h2>Businesses</h2><div class="chips">${s.businesses.map((b) => `<span class="chip">${h(b)}</span>`).join("")}</div><form id="business">${field("Business name", input("name", "text", "", "maxlength=72"))}<button>Add business</button></form></section></div>`;
+  }
+  function inbox(decided){
+    const rows=s.records.filter(r=>decided ? r.status!=="Open" : r.status==="Open");
+    return rows.map(r=>`<button class="record ${r.id===current?"selected":""}" data-action="view:${r.id}">${h(r.q.title)}<small>${h(fmt(r.q.deadline))} · ${h(r.status)}</small></button>`).join("") || '<p class="meta">No requests here yet.</p>';
+  }
+  function render() {
+    importTable = null;
+    $("#space").value = space;
+    $("#tabs").innerHTML = Object.entries(labels)
+      .map(
+        ([k, v]) =>
+          `<button data-action="${k}" class="${k === tab ? "active" : ""}" ${k === tab ? 'aria-current="page"' : ""}>${v}</button>`,
+      )
+      .join("");
+    const r = s.records.find((x) => x.id === current);
+    const content =
+      tab === "settings"
+        ? settings() + importSection()
+        : tab === "week"
+          ? week()
+          : tab === "bank"
+            ? `${head("Decision bank", "Review the evidence, your decision and the outcome.")}<section class="card">${field("Search records", `<input type="search" id="find" placeholder="Request, business or status">`)}<div id="rows">${bank()}</div><div class="actions">${btn("export", "Export decision bank")}</div></section>`
+            : `<div class="deskgrid"><aside class="inbox"><h2>Requests</h2><label class="field"><span class="sr">Filter requests</span><select id="filter"><option>Open</option><option>Decided</option></select></label><div id="inboxrows">${inbox(false)}</div></aside><article><div class="toolbar"><strong>Requests / ${r?"Decision check":"New request"}</strong>${btn("new","New check",true)}</div><div class="workpane">${r ? result(r) : requestForm()}</div></article></div>`;
+    document.body.dataset.tab=tab;
+    document.body.classList.toggle("incheck", tab==="check" && Boolean(r));
+    $("#sources").innerHTML=s.jobs.length ? "<h3>Commitment sources</h3>"+[...new Set(s.jobs.map(j=>j.source))].map(n=>`<p>○ &nbsp;${h(n)}</p>`).join("") : "";
+    $("#main").innerHTML =
+      content +
+      `<p class="meta local">${space === "demo" ? "Fictional sample workspace · Planning date Dec 10, 2026." : "Private workspace on this device."} Manual inputs · No messages sent to customers.</p>`;
+  }
+  function submit(e) {
+    e.preventDefault();
+    const f = e.target,
+      v = Object.fromEntries(new FormData(f));
+    run(() => {
+      if (f.id === "mapping") {
+        const indexes = ["ref", "title", "day", "hours"].map((k) =>
+          Number(v[k]),
+        );
+        const imported = mapCSV(
+          importTable,
+          indexes,
+          v.business,
+          v.source.trim(),
+        );
+        if (!v.source.trim()) throw Error("Name the source.");
+        for (const j of imported) {
+          const old = s.jobs.find(
+            (x) =>
+              x.ref === j.ref &&
+              x.source === j.source &&
+              x.business === j.business,
+          );
+          if (old) Object.assign(old, j);
+          else s.jobs.push({ ...j, id: id() });
+        }
+        importTable = null;
+      }
+      if (f.id === "request") {
+        const q = {
+          title: v.title.trim(),
+          business: v.business,
+          deadline: v.deadline,
+          hours: Number(v.hours),
+          kind: v.kind,
+          transit: v.kind === "arrival" ? Number(v.transit) : 0,
+          covered: !!v.covered,
+        };
+        if (!q.title) throw Error("Enter a request.");
+        const original = s.records.find(
+          (x) => x.id === revising && x.status === "Open",
+        );
+        const r = openRecord(s, q, day());
+        if (original) {
+          r.revises = original.id;
+          original.status = "Revised";
+          original.events.push({
+            type: "Revised",
+            at: stamp(),
+            note: "Replaced by a fresh check.",
+            recordId: r.id,
+          });
+        }
+        current = r.id;
+        revising = "";
+      }
+      if (f.id === "job") {
+        if (!v.title.trim() || !v.source.trim())
+          throw Error("Enter a title and source.");
+        s.jobs.push({
+          ...v,
+          title: v.title.trim(),
+          hours: Number(v.hours),
+          id: id(),
+          at: stamp(),
+        });
+        weekOffset =
+          Math.floor((Date.parse(v.day) - Date.parse(day())) / 86400000 / 7) *
+          7;
+      }
+      if (f.id === "rules") s.rules = names.map((_, i) => Number(v["d" + i]));
+      if (f.id === "business") {
+        let n = v.name.trim();
+        if (!n || s.businesses.some((b) => b.toLowerCase() === n.toLowerCase()))
+          throw Error("Enter a new business name.");
+        s.businesses.push(n);
+      }
+      if (f.id === "outcome") {
+        let r = s.records.find((x) => x.id === current);
+        if (!v.outcome.trim()) throw Error("Describe the outcome.");
+        r.events.push({ type: "Outcome", at: stamp(), note: v.outcome.trim() });
+      }
+      save();
+      render();
+      notify(
+        f.id === "request"
+          ? "Decision record opened."
+          : "Saved on this device.",
+      );
+    });
+  }
+  function click(e) {
+    const a = e.target.closest("[data-action]")?.dataset.action;
+    if (!a) return;
+    run(() => {
+      const r = s.records.find((x) => x.id === current);
+      if(a==="copy"){const box=$("#reply");box.select();if(document.execCommand("copy"))notify("Draft copied.");else notify("Select Copy to copy this draft.");return}
+      if (a in labels) {
+        revising = "";
+        tab = a;
+        current = "";
+      } else if (a.startsWith("view:")) {
+        current = a.slice(5);
+        tab = "check";
+      } else if (a === "import") {
+        readTable();
+        return;
+      } else if (a === "new") {
+        revising = "";
+        tab = "check";
+        current = "";
+      } else if (a === "recheck") {
+        const q = r.q;
+        revising = r.id;
+        tab = "check";
+        current = "";
+        render();
+        let f = $("#request");
+        if (!f) {
+          notify("Update workspace capacity to check again.");
+          return;
+        }
+        for (let k of [
+          "title",
+          "business",
+          "kind",
+          "deadline",
+          "hours",
+          "transit",
+        ])
+          f.elements[k].value = q[k];
+        $("#transit").hidden = q.kind !== "arrival";
+        notify("Review the inputs. Checking opens a new dated record.");
+        return;
+      } else if (a === "prev" || a === "next") {
+        weekOffset += a === "prev" ? -7 : 7;
+      } else if (a === "override") {
+        const note = $("#note")?.value.trim();
+        if (!note)
+          throw Error(
+            "Add your decision and reason in the note. Add any new hours under This week.",
+          );
+        decide(s, r, "Owner decision", day(), note);
+        save();
+        notify("Decision saved. Add any new hours under This week.");
+      } else if (a === "accept" || a === "decline") {
+        decide(
+          s,
+          r,
+          a === "accept" ? "Accepted" : "Declined",
+          day(),
+          $("#note")?.value || "",
+        );
+        save();
+        notify("Decision saved.");
+      } else if (a === "export") {
+        const data = JSON.stringify(
+          { version: 1, workspace: space, records: s.records },
+          null,
+          2,
+        );
+        if (window.webkit?.messageHandlers?.exportBank) {
+          window.webkit.messageHandlers.exportBank.postMessage(data);
+          return;
+        }
+        const url = URL.createObjectURL(
+          new Blob([data], { type: "application/json" }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "zivot-decision-bank.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        return;
+      }
+      render();
+      window.scrollTo(0, 0);
+    });
+  }
+  document.addEventListener("submit", submit);
+  document.addEventListener("click", click);
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "csv" && $("#map")) {
+      $("#map").innerHTML = "";
+      importTable = null;
+    }
+    if (e.target.id === "find") $("#rows").innerHTML = bank(e.target.value);
+  });
+  document.addEventListener("change", (e) => {
+    if(e.target.id==="filter")$("#inboxrows").innerHTML=inbox(e.target.value==="Decided");
+    if (e.target.id === "kind")
+      $("#transit").hidden = e.target.value !== "arrival";
+    if (e.target.id === "space") {
+      space = e.target.value;
+      try {
+        localStorage.setItem("zivotdesk.space", space);
+      } catch {}
+      revising = "";
+      tab = "check";
+      current = "";
+      weekOffset = 0;
+      start();
+    }
+  });
+  function start() {
+    try {
+      load();
+      render();
+    } catch (e) {
+      $("#main").textContent =
+        "Could not read the local workspace. Check that browser storage is enabled before continuing.";
+      $("#tabs").innerHTML = "";
+    }
+  }
+  try {
+    if (localStorage.getItem("zivotdesk.space") === "own") space = "own";
+  } catch {}
+  start();
+})();
+</script></body></html>
